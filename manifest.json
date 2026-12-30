@@ -1,6 +1,6 @@
 {
   "id": "weather",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "name": {
     "en": "Weather",
     "zh-CN": "天气"
@@ -10,7 +10,9 @@
     "zh-CN": "实时天气、逐小时与七日预报，附日光与黄金时刻时间（open-meteo，免 key）"
   },
   "icon": "sun",
-  "command": ["./weather"],
+  "command": [
+    "./weather"
+  ],
   "transport": "auto",
   "panel": "panel",
   "cache_ttl_seconds": 60,
