@@ -25,7 +25,7 @@ type weatherConfig struct {
 }
 
 func configPath() string {
-	return filepath.Join(kit.ConfigRoot(), "weather.json")
+	return pluginDataPath("weather.json")
 }
 
 func pyRound(v float64) int { return int(math.RoundToEven(v)) }
@@ -228,4 +228,21 @@ func tempStr(v any, unit string) string {
 
 func strconvItoa(i int) string {
 	return strconv.Itoa(i)
+}
+
+func pluginDataPath(fileName string) string {
+	dir := strings.TrimSpace(os.Getenv("IHUB_DATA_DIR"))
+	if dir == "" {
+		dir = filepath.Join(kit.ConfigRoot(), "data", "weather")
+	}
+	target := filepath.Join(dir, fileName)
+	if _, err := os.Stat(target); os.IsNotExist(err) {
+		legacy := filepath.Join(kit.ConfigRoot(), fileName)
+		if fi, lerr := os.Stat(legacy); lerr == nil && !fi.IsDir() {
+			if os.MkdirAll(filepath.Dir(target), 0o755) == nil {
+				_ = os.Rename(legacy, target)
+			}
+		}
+	}
+	return target
 }

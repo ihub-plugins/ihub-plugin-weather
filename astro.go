@@ -102,7 +102,7 @@ func fmtMin(mPtr *float64) any {
 	if m < 0 {
 		m += 1440
 	}
-	return sprintfHHMM(m / 60, m%60)
+	return sprintfHHMM(m/60, m%60)
 }
 
 func sprintfHHMM(h, m int) string {
