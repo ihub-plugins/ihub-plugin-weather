@@ -1,0 +1,31 @@
+{
+  "id": "weather",
+  "version": "1.0.0",
+  "name": {
+    "en": "Weather",
+    "zh-CN": "天气"
+  },
+  "description": {
+    "en": "Live weather, hourly & 7-day forecast, plus daylight and golden hour times (open-meteo, no key)",
+    "zh-CN": "实时天气、逐小时与七日预报，附日光与黄金时刻时间（open-meteo，免 key）"
+  },
+  "icon": "sun",
+  "command": ["./weather"],
+  "transport": "auto",
+  "panel": "panel",
+  "cache_ttl_seconds": 60,
+  "idle_timeout_seconds": 120,
+  "api_prefixes": [
+    "/api/weather"
+  ],
+  "tiles": [
+    {
+      "id": "cells",
+      "title": {
+        "en": "Weather",
+        "zh-CN": "天气"
+      },
+      "path": "/tile/cells"
+    }
+  ]
+}
