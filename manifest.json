@@ -10,6 +10,7 @@
     "zh-CN": "实时天气、逐小时与七日预报，附日光与黄金时刻时间（open-meteo，免 key）"
   },
   "icon": "sun",
+  "app_icon": "icon.svg",
   "command": [
     "./weather"
   ],
